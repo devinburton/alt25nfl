@@ -1,5 +1,5 @@
 import {readFile, writeFile} from "node:fs/promises";
-import {addDays, captureTopPick, easternDay, RECORD_SPORTS, RECORD_START, settlePick} from "../lib/weeklyRecord.mjs";
+import {captureTopPick, easternDay, RECORD_SPORTS, RECORD_START, settlePick} from "../lib/weeklyRecord.mjs";
 
 const [path, seedPath] = process.argv.slice(2);
 if (!path) throw new Error("Expected a weekly record file path.");
@@ -39,8 +39,8 @@ function scoreboard(pick) {
   const key = `${pick.sport}-${pick.gameDay}`;
   if (!scoreboards.has(key)) {
     const sport = RECORD_SPORTS[pick.sport];
-    const dates = [addDays(pick.gameDay,-1),addDays(pick.gameDay,1)].map(date=>date.replaceAll("-","")).join("-");
-    const url = `https://site.api.espn.com/apis/site/v2/sports/${sport.path}/scoreboard?dates=${dates}&limit=1000${sport.college ? "&groups=50" : ""}`;
+    const date = pick.gameDay.replaceAll("-","");
+    const url = `https://site.api.espn.com/apis/site/v2/sports/${sport.path}/scoreboard?dates=${date}&limit=1000${sport.college ? "&groups=50" : ""}`;
     scoreboards.set(key,getJson(url).then(data=>data.events ?? []).catch(error=>{
       console.warn(`Could not check scores for ${key}: ${error.message}`);
       return [];

@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - .github/workflows/weekly-record.yml
+      - lib/weeklyRecord.mjs
+      - scripts/update-weekly-record.mjs
   schedule:
     - cron: "23 */2 * * *"
   workflow_dispatch:
