@@ -197,6 +197,7 @@ export async function GET(){
     oddsCacheHours:12,
     year:current.year,
     week:targetWeek,
+    seasonType:current.seasonType,
     oddsMode:boardMode==="EARLY"?"EARLY CONSENSUS":"LIVE CONSENSUS",
     boardMode,
     modelVersion:"always-on-v1",

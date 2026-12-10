@@ -9,6 +9,7 @@ import NbaMatchWinners from "./components/NbaMatchWinners";
 import NflPlayerResearch from "./components/NflPlayerResearch";
 import TrapWatch from "./components/TrapWatch";
 import TeamTotals from "./components/TeamTotals";
+import WeeklyRecord from "./components/WeeklyRecord";
 
 const SPORTS=[
   ["NFL","NFL"],
@@ -219,7 +220,7 @@ export default function Home(){
   },[]);
 
   useEffect(()=>{
-    if(sport==="NFL"||sport==="WNCAAB"||sportBoards[sport])return;
+    if(sport==="NFL"||sport==="WNCAAB"||sport==="RECORD"||sportBoards[sport])return;
     setLoadingSport(sport);
     fetch(`/api/sport/${sport}`,{cache:"no-store"})
       .then(async r=>{
@@ -285,7 +286,7 @@ export default function Home(){
   },[nfl]);
 
   const activeBoard=sport==="NFL"?nfl:sportBoards[sport];
-  const sportLabel=sport==="NCAAB"?"NCAA Men's Basketball":sport==="WNCAAB"?"NCAA Women’s Basketball":sport;
+  const sportLabel=sport==="RECORD"?"Weekly Record":sport==="NCAAB"?"NCAA Men's Basketball":sport==="WNCAAB"?"NCAA Women’s Basketball":sport;
   const trapView=(sport==="NFL"&&nflFilter==="TRAP")||(sport==="NBA"&&nbaTab==="TRAP");
   const teamTotalsView=(sport==="NFL"&&nflFilter==="TEAM_TOTALS")||(sport==="NBA"&&nbaTab==="TEAM_TOTALS");
   const womenView=WOMEN_TABS.find(([id])=>id===womenTab)[1];
@@ -297,7 +298,7 @@ export default function Home(){
         <span className="brandMark">25</span>
         <span><strong>ALT25</strong><small>SPORTS TOTALS INTELLIGENCE</small></span>
       </a>
-      <div className="liveChip"><span className="liveDot"/>{trapView?`${sport} TRAP WATCH`:teamTotalsView?`${sport} TEAM TOTALS`:sport==="WNCAAB"?"WOMEN’S COLLEGE BASKETBALL":sport==="NFL"?(nfl?.boardMode==="WAITING"?"NEXT SLATE":"NFL BOARD"):sport==="NBA"&&nbaTab==="WINNERS"?"NBA MATCH WINNERS":sport==="NBA"&&nbaTab==="POINTS"?"NBA PLAYER POINTS":sport==="NBA"&&nbaTab==="SPREADS"?"NBA BEST SPREADS":sport==="NBA"&&nbaTab==="DOG"?"NBA DOG + TOTAL":sport==="NBA"?"NBA ALL TOTALS":`${sport} TOP 3`}</div>
+      <div className="liveChip"><span className="liveDot"/>{sport==="RECORD"?"WEEKLY RECORD":trapView?`${sport} TRAP WATCH`:teamTotalsView?`${sport} TEAM TOTALS`:sport==="WNCAAB"?"WOMEN’S COLLEGE BASKETBALL":sport==="NFL"?(nfl?.boardMode==="WAITING"?"NEXT SLATE":"NFL BOARD"):sport==="NBA"&&nbaTab==="WINNERS"?"NBA MATCH WINNERS":sport==="NBA"&&nbaTab==="POINTS"?"NBA PLAYER POINTS":sport==="NBA"&&nbaTab==="SPREADS"?"NBA BEST SPREADS":sport==="NBA"&&nbaTab==="DOG"?"NBA DOG + TOTAL":sport==="NBA"?"NBA ALL TOTALS":`${sport} TOP 3`}</div>
     </header>
 
     <section className="heroRevamp">
@@ -306,16 +307,19 @@ export default function Home(){
         <h1>Find the edge.<br/><span>Take the 2.5.</span></h1>
         <p>ALT25 analyzes totals across football, basketball and baseball. NFL gets the full board; NBA adds Dog + Total matchup research alongside totals for every game on the slate. Other sports surface the strongest model-rated totals using recent form, defense, location, rest and sport-specific context.</p>
       </div>
-      <div className="heroPanel">
+      {sport!=="RECORD"&&<div className="heroPanel">
         <span>Selected Sport</span>
         <strong>{sportLabel}</strong>
         <div>{sport==="WNCAAB"?womenView:sport==="NFL"?(nfl?.oddsMode||"Loading NFL"):(sport==="NBA"&&nbaTab==="WINNERS"?"Match Winners research":sport==="NBA"&&nbaTab==="POINTS"?"Player Points research":sport==="NBA"&&nbaTab==="SPREADS"?"Best Spreads research":sport==="NBA"&&nbaTab==="DOG"?"Dog + Total research":activeBoard?.status==="ACTIVE"?(sport==="NBA"?"All totals":"Top 3 totals"):activeBoard?.status||"Loading")}</div>
-      </div>
+      </div>}
     </section>
 
     <nav className="sportTabs" aria-label="Sports">
       {SPORTS.map(([id,label])=><button key={id} type="button" className={sport===id?"active":""} onClick={()=>{setSport(id);if(id==="NBA")setNbaTab("TOTALS");if(id==="WNCAAB")setWomenTab("TOTALS")}}>{label}</button>)}
+      <button type="button" className={sport==="RECORD"?"active":""} aria-pressed={sport==="RECORD"} onClick={()=>setSport("RECORD")}>Weekly Record</button>
     </nav>
+
+    {sport==="RECORD"&&<WeeklyRecord/>}
 
     {sport==="WNCAAB"&&<>
       <nav className="tabBar" aria-label="NCAA women’s basketball views">
@@ -458,7 +462,7 @@ export default function Home(){
       formatSnapshot={fmtUpdated}
     />}
 
-    {sport!=="WNCAAB"&&sport!=="NFL"&&(sport!=="NBA"||nbaTab==="TOTALS")&&<section className="otherSportSection">
+    {sport!=="RECORD"&&sport!=="WNCAAB"&&sport!=="NFL"&&(sport!=="NBA"||nbaTab==="TOTALS")&&<section className="otherSportSection">
       {loadingSport===sport&&!sportBoards[sport]&&<div className="stateBox">Loading {sport} totals…</div>}
 
       {sportBoards[sport]&&sportBoards[sport].status==="OFFSEASON"&&<div className="seasonState">

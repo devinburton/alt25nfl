@@ -221,3 +221,11 @@ button{color:inherit}
 .teamTotalTarget .over{color:#95efb6}
 .teamTotalTarget .under{color:#90d2ff}
 @media(max-width:460px){.teamTotalTeams{grid-template-columns:1fr}}
+
+.recordFilters{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.recordFilters label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+.recordFilters select{appearance:none;background:#112235;color:#edf4ff;border:1px solid #344454;border-radius:8px;padding:8px 34px 8px 10px;font:inherit;font-size:14px;background-image:linear-gradient(45deg,transparent 50%,#9caac0 50%),linear-gradient(135deg,#9caac0 50%,transparent 50%);background-position:calc(100% - 15px) 53%,calc(100% - 11px) 53%;background-size:4px 4px;background-repeat:no-repeat}
+.recordResults{margin-top:18px}
+.recordResults td{font-size:13px}
+.recordResults .record-win{color:#95efb6}
+.recordResults .record-loss{color:#ffa8a3}
