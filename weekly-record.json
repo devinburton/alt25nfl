@@ -1,0 +1,45 @@
+{
+  "startDate": "2026-12-10",
+  "picks": [
+    {
+      "key": "WNCAAB-2026-12-10",
+      "sport": "WNCAAB",
+      "gameDay": "2026-12-10",
+      "away": "Butler Bulldogs",
+      "home": "DePaul Blue Demons",
+      "kickoff": "2026-12-11T00:00:00Z",
+      "savedAt": "2026-12-10T22:03:20.824Z",
+      "espnId": null,
+      "side": "UNDER",
+      "line": 161,
+      "result": "PENDING"
+    },
+    {
+      "key": "NCAAB-2026-12-10",
+      "sport": "NCAAB",
+      "gameDay": "2026-12-10",
+      "away": "Air Force Falcons",
+      "home": "Austin Peay Governors",
+      "kickoff": "2026-12-11T01:00:00Z",
+      "savedAt": "2026-12-10T22:03:20.824Z",
+      "espnId": null,
+      "side": "UNDER",
+      "line": 171,
+      "result": "PENDING"
+    },
+    {
+      "key": "NFL-2026-2-14",
+      "sport": "NFL",
+      "gameDay": "2026-12-13",
+      "away": "Los Angeles Chargers",
+      "home": "Las Vegas Raiders",
+      "kickoff": "2026-12-13T21:05:00Z",
+      "savedAt": "2026-12-10T22:03:20.824Z",
+      "espnId": "401873118",
+      "side": "UNDER",
+      "line": 46,
+      "result": "PENDING"
+    }
+  ],
+  "updatedAt": "2026-12-10T22:04:25.340Z"
+}
