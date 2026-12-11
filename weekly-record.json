@@ -12,7 +12,10 @@
       "espnId": null,
       "side": "UNDER",
       "line": 161,
-      "result": "PENDING"
+      "result": "WIN",
+      "awayScore": 86,
+      "homeScore": 65,
+      "settledAt": "2026-12-11T11:38:30.358Z"
     },
     {
       "key": "NBA-2026-12-10",
@@ -25,7 +28,10 @@
       "espnId": null,
       "side": "OVER",
       "line": 205.5,
-      "result": "PENDING"
+      "result": "WIN",
+      "awayScore": 114,
+      "homeScore": 103,
+      "settledAt": "2026-12-11T11:38:30.358Z"
     },
     {
       "key": "NCAAB-2026-12-10",
@@ -38,6 +44,35 @@
       "espnId": null,
       "side": "UNDER",
       "line": 171,
+      "result": "WIN",
+      "awayScore": 68,
+      "homeScore": 76,
+      "settledAt": "2026-12-11T11:38:30.358Z"
+    },
+    {
+      "key": "NCAAB-2026-12-11",
+      "sport": "NCAAB",
+      "gameDay": "2026-12-11",
+      "away": "Denver Pioneers",
+      "home": "UTSA Roadrunners",
+      "kickoff": "2026-12-11T17:00:00Z",
+      "savedAt": "2026-12-11T11:38:28.882Z",
+      "espnId": null,
+      "side": "UNDER",
+      "line": 148,
+      "result": "PENDING"
+    },
+    {
+      "key": "NBA-2026-12-11",
+      "sport": "NBA",
+      "gameDay": "2026-12-11",
+      "away": "San Antonio Spurs",
+      "home": "Boston Celtics",
+      "kickoff": "2026-12-12T01:10:00Z",
+      "savedAt": "2026-12-11T11:38:26.986Z",
+      "espnId": null,
+      "side": "OVER",
+      "line": 211,
       "result": "PENDING"
     },
     {
@@ -54,5 +89,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-10T22:06:37.039Z"
+  "updatedAt": "2026-12-11T11:38:30.480Z"
 }
