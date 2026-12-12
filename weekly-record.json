@@ -60,7 +60,10 @@
       "espnId": null,
       "side": "UNDER",
       "line": 148,
-      "result": "PENDING"
+      "result": "LOSS",
+      "awayScore": 81,
+      "homeScore": 73,
+      "settledAt": "2026-12-12T05:58:51.043Z"
     },
     {
       "key": "NBA-2026-12-11",
@@ -73,6 +76,35 @@
       "espnId": null,
       "side": "OVER",
       "line": 211,
+      "result": "LOSS",
+      "awayScore": 84,
+      "homeScore": 94,
+      "settledAt": "2026-12-12T05:58:51.043Z"
+    },
+    {
+      "key": "NBA-2026-12-12",
+      "sport": "NBA",
+      "gameDay": "2026-12-12",
+      "away": "Milwaukee Bucks",
+      "home": "Memphis Grizzlies",
+      "kickoff": "2026-12-12T22:10:00Z",
+      "savedAt": "2026-12-12T05:58:47.499Z",
+      "espnId": null,
+      "side": "UNDER",
+      "line": 228.5,
+      "result": "PENDING"
+    },
+    {
+      "key": "NCAAB-2026-12-12",
+      "sport": "NCAAB",
+      "gameDay": "2026-12-12",
+      "away": "Elon Phoenix",
+      "home": "Richmond Spiders",
+      "kickoff": "2026-12-12T23:00:00Z",
+      "savedAt": "2026-12-12T05:58:49.288Z",
+      "espnId": null,
+      "side": "OVER",
+      "line": 145,
       "result": "PENDING"
     },
     {
@@ -89,5 +121,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-11T11:38:30.480Z"
+  "updatedAt": "2026-12-12T05:58:51.205Z"
 }
