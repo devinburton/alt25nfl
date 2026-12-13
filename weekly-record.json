@@ -92,7 +92,10 @@
       "espnId": null,
       "side": "UNDER",
       "line": 228.5,
-      "result": "PENDING"
+      "result": "LOSS",
+      "awayScore": 103,
+      "homeScore": 136,
+      "settledAt": "2026-12-13T13:39:09.066Z"
     },
     {
       "key": "NCAAB-2026-12-12",
@@ -105,6 +108,35 @@
       "espnId": null,
       "side": "OVER",
       "line": 145,
+      "result": "WIN",
+      "awayScore": 68,
+      "homeScore": 87,
+      "settledAt": "2026-12-13T13:39:09.066Z"
+    },
+    {
+      "key": "NCAAB-2026-12-13",
+      "sport": "NCAAB",
+      "gameDay": "2026-12-13",
+      "away": "LSU Tigers",
+      "home": "Houston Cougars",
+      "kickoff": "2026-12-13T20:30:00Z",
+      "savedAt": "2026-12-13T13:39:07.760Z",
+      "espnId": null,
+      "side": "OVER",
+      "line": 143,
+      "result": "PENDING"
+    },
+    {
+      "key": "NBA-2026-12-13",
+      "sport": "NBA",
+      "gameDay": "2026-12-13",
+      "away": "Toronto Raptors",
+      "home": "Oklahoma City Thunder",
+      "kickoff": "2026-12-13T20:40:00Z",
+      "savedAt": "2026-12-13T13:39:05.781Z",
+      "espnId": null,
+      "side": "OVER",
+      "line": 221,
       "result": "PENDING"
     },
     {
@@ -121,5 +153,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-12T05:58:51.205Z"
+  "updatedAt": "2026-12-13T13:39:09.344Z"
 }
