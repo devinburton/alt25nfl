@@ -124,7 +124,10 @@
       "espnId": null,
       "side": "OVER",
       "line": 143,
-      "result": "PENDING"
+      "result": "LOSS",
+      "awayScore": 76,
+      "homeScore": 63,
+      "settledAt": "2026-12-14T05:10:40.964Z"
     },
     {
       "key": "NBA-2026-12-13",
@@ -137,7 +140,10 @@
       "espnId": null,
       "side": "OVER",
       "line": 221,
-      "result": "PENDING"
+      "result": "WIN",
+      "awayScore": 110,
+      "homeScore": 116,
+      "settledAt": "2026-12-14T05:10:40.964Z"
     },
     {
       "key": "NFL-2026-2-14",
@@ -150,8 +156,24 @@
       "espnId": "401873118",
       "side": "UNDER",
       "line": 46,
+      "result": "LOSS",
+      "awayScore": 41,
+      "homeScore": 18,
+      "settledAt": "2026-12-14T05:10:40.964Z"
+    },
+    {
+      "key": "NFL-2026-2-15",
+      "sport": "NFL",
+      "gameDay": "2026-12-21",
+      "away": "New England Patriots",
+      "home": "Kansas City Chiefs",
+      "kickoff": "2026-12-22T01:15:00Z",
+      "savedAt": "2026-12-14T05:10:40.963Z",
+      "espnId": "401873139",
+      "side": "UNDER",
+      "line": 44,
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-13T13:39:09.344Z"
+  "updatedAt": "2026-12-14T05:10:41.535Z"
 }
