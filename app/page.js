@@ -18,7 +18,7 @@ const SPORTS=[
   ["MLB","Baseball Totals"]
 ];
 
-const WOMEN_TABS=[["TOTALS","Top 5 Hot Totals"],["WINNERS","Outright Winners"]];
+const isCollegeBasketball=sport=>sport==="NCAAB"||sport==="WNCAAB";
 
 const NFL_FILTERS=[
   ["ALL","All Games"],
@@ -157,7 +157,7 @@ export default function Home(){
   const[sport,setSport]=useState("NFL");
   const[nflFilter,setNflFilter]=useState("ALL");
   const[nbaTab,setNbaTab]=useState("TOTALS");
-  const[womenTab,setWomenTab]=useState("TOTALS");
+  const[collegeTab,setCollegeTab]=useState("TOTALS");
   const[sportBoards,setSportBoards]=useState({});
   const[loadingSport,setLoadingSport]=useState("");
 
@@ -169,7 +169,7 @@ export default function Home(){
   },[]);
 
   useEffect(()=>{
-    if(sport==="NFL"||sport==="WNCAAB"||sport==="RECORD"||sportBoards[sport])return;
+    if(sport==="NFL"||isCollegeBasketball(sport)||sport==="RECORD"||sportBoards[sport])return;
     setLoadingSport(sport);
     fetch(`/api/sport/${sport}`,{cache:"no-store"})
       .then(async r=>{
@@ -183,17 +183,17 @@ export default function Home(){
   },[sport,sportBoards]);
 
   useEffect(()=>{
-    if(sport!=="WNCAAB")return;
+    if(!isCollegeBasketball(sport))return;
     const controller=new AbortController();
     async function refresh(){
       try{
-        const response=await fetch("/api/sport/WNCAAB",{cache:"no-store",signal:controller.signal});
+        const response=await fetch(`/api/sport/${sport}`,{cache:"no-store",signal:controller.signal});
         const board=await response.json();
-        if(!response.ok)throw new Error(board.error||"Could not load women’s basketball.");
-        setSportBoards(prev=>({...prev,WNCAAB:board}));
+        if(!response.ok)throw new Error(board.error||"Could not load college basketball.");
+        setSportBoards(prev=>({...prev,[sport]:board}));
       }catch(error){
         if(error.name!=="AbortError"){
-          setSportBoards(prev=>({...prev,WNCAAB:{status:"ERROR",message:error.message}}));
+          setSportBoards(prev=>({...prev,[sport]:{status:"ERROR",message:error.message}}));
         }
       }
     }
@@ -238,8 +238,9 @@ export default function Home(){
   const sportLabel=sport==="RECORD"?"Weekly Record":sport==="NCAAB"?"NCAA Men's Basketball":sport==="WNCAAB"?"NCAA Women’s Basketball":sport;
   const trapView=(sport==="NFL"&&nflFilter==="TRAP")||(sport==="NBA"&&nbaTab==="TRAP");
   const teamTotalsView=(sport==="NFL"&&nflFilter==="TEAM_TOTALS")||(sport==="NBA"&&nbaTab==="TEAM_TOTALS");
-  const womenView=WOMEN_TABS.find(([id])=>id===womenTab)[1];
-  const womenGames=(womenTab==="TOTALS"?activeBoard?.games:activeBoard?.winners)||[];
+  const collegeTabs=[["TOTALS",sport==="NCAAB"?"Top 3 Totals":"Top 5 Hot Totals"],["WINNERS","Outright Winners"]];
+  const collegeView=collegeTabs.find(([id])=>id===collegeTab)[1];
+  const collegeGames=(collegeTab==="TOTALS"?activeBoard?.games:activeBoard?.winners)||[];
 
   return <main className="siteShell">
     <header className="topBar">
@@ -247,7 +248,7 @@ export default function Home(){
         <span className="brandMark">25</span>
         <span><strong>ALT25</strong><small>SPORTS TOTALS INTELLIGENCE</small></span>
       </a>
-      <div className="liveChip"><span className="liveDot"/>{sport==="RECORD"?"WEEKLY RECORD":trapView?`${sport} TRAP WATCH`:teamTotalsView?`${sport} TEAM TOTALS`:sport==="WNCAAB"?"WOMEN’S COLLEGE BASKETBALL":sport==="NFL"?(nfl?.boardMode==="WAITING"?"NEXT SLATE":"NFL BOARD"):sport==="NBA"&&nbaTab==="WINNERS"?"NBA MATCH WINNERS":sport==="NBA"&&nbaTab==="POINTS"?"NBA PLAYER POINTS":sport==="NBA"?"NBA ALL TOTALS":`${sport} TOP 3`}</div>
+      <div className="liveChip"><span className="liveDot"/>{sport==="RECORD"?"WEEKLY RECORD":trapView?`${sport} TRAP WATCH`:teamTotalsView?`${sport} TEAM TOTALS`:isCollegeBasketball(sport)?sportLabel.toUpperCase():sport==="NFL"?(nfl?.boardMode==="WAITING"?"NEXT SLATE":"NFL BOARD"):sport==="NBA"&&nbaTab==="WINNERS"?"NBA MATCH WINNERS":sport==="NBA"&&nbaTab==="POINTS"?"NBA PLAYER POINTS":sport==="NBA"?"NBA ALL TOTALS":`${sport} TOP 3`}</div>
     </header>
 
     <section className="heroRevamp">
@@ -259,34 +260,34 @@ export default function Home(){
       {sport!=="RECORD"&&<div className="heroPanel">
         <span>Selected Sport</span>
         <strong>{sportLabel}</strong>
-        <div>{sport==="WNCAAB"?womenView:sport==="NFL"?(nfl?.oddsMode||"Loading NFL"):(sport==="NBA"&&nbaTab==="WINNERS"?"Match Winners research":sport==="NBA"&&nbaTab==="POINTS"?"Player Points research":activeBoard?.status==="ACTIVE"?(sport==="NBA"?"All totals":"Top 3 totals"):activeBoard?.status||"Loading")}</div>
+        <div>{isCollegeBasketball(sport)?collegeView:sport==="NFL"?(nfl?.oddsMode||"Loading NFL"):(sport==="NBA"&&nbaTab==="WINNERS"?"Match Winners research":sport==="NBA"&&nbaTab==="POINTS"?"Player Points research":activeBoard?.status==="ACTIVE"?(sport==="NBA"?"All totals":"Top 3 totals"):activeBoard?.status||"Loading")}</div>
       </div>}
     </section>
 
     <nav className="sportTabs" aria-label="Sports">
-      {SPORTS.map(([id,label])=><button key={id} type="button" className={sport===id?"active":""} onClick={()=>{setSport(id);if(id==="NBA")setNbaTab("TOTALS");if(id==="WNCAAB")setWomenTab("TOTALS")}}>{label}</button>)}
+      {SPORTS.map(([id,label])=><button key={id} type="button" className={sport===id?"active":""} onClick={()=>{setSport(id);if(id==="NBA")setNbaTab("TOTALS");if(isCollegeBasketball(id))setCollegeTab("TOTALS")}}>{label}</button>)}
       <button type="button" className={sport==="RECORD"?"active":""} aria-pressed={sport==="RECORD"} onClick={()=>setSport("RECORD")}>Weekly Record</button>
     </nav>
 
     {sport==="RECORD"&&<WeeklyRecord/>}
 
-    {sport==="WNCAAB"&&<>
-      <nav className="tabBar" aria-label="NCAA women’s basketball views">
-        {WOMEN_TABS.map(([id,label])=><button key={id} type="button" className={womenTab===id?"active":""} aria-pressed={womenTab===id} onClick={()=>setWomenTab(id)}>{label}</button>)}
+    {isCollegeBasketball(sport)&&<>
+      <nav className="tabBar" aria-label={`${sportLabel} views`}>
+        {collegeTabs.map(([id,label])=><button key={id} type="button" className={collegeTab===id?"active":""} aria-pressed={collegeTab===id} onClick={()=>setCollegeTab(id)}>{label}</button>)}
       </nav>
       <section className="otherSportSection">
-        {!activeBoard&&<div className="stateBox" role="status">Loading women’s basketball picks…</div>}
+        {!activeBoard&&<div className="stateBox" role="status">Loading college basketball picks…</div>}
         {activeBoard&&activeBoard.status!=="ACTIVE"&&<div className={`stateBox ${activeBoard.status==="ERROR"?"errorBox":""}`}>{activeBoard.message}</div>}
         {activeBoard?.status==="ACTIVE"&&<>
           <section className="sportStatus">
             <div>
-              <h2>{womenView}</h2>
-              <p>{womenTab==="TOTALS"?"Over/under picks ranked by ALT25 Hot Score.":"One lean per posted moneyline matchup, ranked by estimated win probability."}</p>
+              <h2>{collegeView}</h2>
+              <p>{collegeTab==="TOTALS"?"Over/under picks ranked by ALT25 Hot Score.":"One lean per posted moneyline matchup, ranked by estimated win probability."}</p>
             </div>
             <div className="sportMeta"><span>Odds updated <strong>{fmtUpdated(activeBoard.fetchedAt)}</strong></span></div>
           </section>
-          {!womenGames.length&&<div className="stateBox">{womenTab==="TOTALS"?"No totals picks have enough recent game data yet.":"No moneylines are posted for this slate yet."}</div>}
-          <div className="gameGrid">{womenGames.map(g=>womenTab==="TOTALS"?<SportCard key={g.id} g={g} sport="WNCAAB"/>:<CollegeWinnerCard key={g.id} game={g}/>)}</div>
+          {!collegeGames.length&&<div className="stateBox">{collegeTab==="TOTALS"?activeBoard.slateGames?"No totals picks have enough recent game data yet.":"No game totals are posted yet.":"No moneylines are posted for this slate yet."}</div>}
+          <div className="gameGrid">{collegeGames.map(g=>collegeTab==="TOTALS"?<SportCard key={g.id} g={g} sport={sport}/>:<CollegeWinnerCard key={g.id} game={g}/>)}</div>
         </>}
       </section>
     </>}
@@ -370,7 +371,7 @@ export default function Home(){
       formatSnapshot={fmtUpdated}
     />}
 
-    {sport!=="RECORD"&&sport!=="WNCAAB"&&sport!=="NFL"&&(sport!=="NBA"||nbaTab==="TOTALS")&&<section className="otherSportSection">
+    {sport!=="RECORD"&&!isCollegeBasketball(sport)&&sport!=="NFL"&&(sport!=="NBA"||nbaTab==="TOTALS")&&<section className="otherSportSection">
       {loadingSport===sport&&!sportBoards[sport]&&<div className="stateBox">Loading {sport} totals…</div>}
 
       {sportBoards[sport]&&sportBoards[sport].status==="OFFSEASON"&&<div className="seasonState">
@@ -385,10 +386,9 @@ export default function Home(){
 
       {sportBoards[sport]&&sportBoards[sport].status==="ACTIVE"&&<>
         <section className="sportStatus">
-          <div><span className="sectionEyebrow">{sportLabel}</span><h2>{sport==="NBA"?"All NBA Totals":sport==="NCAAB"?"Top 3 Totals":`Top ${sportBoards[sport].games.length} Totals`}</h2><p>{sport==="NBA"?`ALT25 shows a model-rated total for all ${sportBoards[sport].slateGames} games with posted totals on the next slate.`:`ALT25 analyzed ${sportBoards[sport].slateGames} games in the next slate and shows up to three model-rated totals.`} Model: {sportBoards[sport].modelVersion||"smart-v2"}.</p></div>
+          <div><span className="sectionEyebrow">{sportLabel}</span><h2>{sport==="NBA"?"All NBA Totals":`Top ${sportBoards[sport].games.length} Totals`}</h2><p>{sport==="NBA"?`ALT25 shows a model-rated total for all ${sportBoards[sport].slateGames} games with posted totals on the next slate.`:`ALT25 analyzed ${sportBoards[sport].slateGames} games in the next slate and shows up to three model-rated totals.`} Model: {sportBoards[sport].modelVersion||"smart-v2"}.</p></div>
           <div className="sportMeta"><span>Odds cache <strong>{sportBoards[sport].cacheHours}h</strong></span><span>Updated <strong>{fmtUpdated(sportBoards[sport].fetchedAt)}</strong></span></div>
         </section>
-        {sport==="NCAAB"&&!sportBoards[sport].games.length&&<div className="stateBox">Waiting for enough recent team results to make a totals pick.</div>}
         <div className="gameGrid">{sportBoards[sport].games.map((g,i)=><SportCard g={g} sport={sport} key={`${g.away}-${g.home}-${i}`}/>)}</div>
       </>}
     </section>}

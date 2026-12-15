@@ -55,14 +55,20 @@ export async function GET(req,{params}){
     const oddsBundle=await fetchSportOdds(id);
     const now=Date.now();
     const upcoming=collegeBasketball?oddsBundle.games.filter(g=>Date.parse(g.kickoff)>now):oddsBundle.games;
-    const slate=chooseSlate(upcoming,config.slateMode);
+    const slate=chooseSlate(id==="NCAAB"?upcoming.filter(g=>Number.isFinite(g.total)):upcoming,config.slateMode);
+    const winnerSlate=id==="NCAAB"
+      ? chooseSlate(upcoming.filter(g=>g.moneylines.length),config.slateMode)
+      : slate;
+    const winners=collegeBasketball
+      ? winnerSlate.map(consensusWinner).filter(Boolean).sort((a,b)=>b.winProbability-a.winProbability)
+      : [];
 
-    if(!slate.length){
+    if(!slate.length&&!winners.length){
       return NextResponse.json({
         sport:id,
         title:config.title,
         status:"WAITING",
-        message:womenCollege?"No lines are posted for the next slate yet.":"No totals are posted for the next slate yet.",
+        message:collegeBasketball?"No lines are posted for the next slate yet.":"No totals are posted for the next slate yet.",
         fetchedAt:oddsBundle.fetchedAt,
         cacheHours:config.cacheHours,
         games:[]
@@ -71,7 +77,7 @@ export async function GET(req,{params}){
 
     const totalsSlate=womenCollege?slate.filter(g=>Number.isFinite(g.total)):slate;
     const historyDays=id==="MLB"?28:id==="NBA"||id==="WNBA"||collegeBasketball?35:70;
-    const history=totalsSlate.length?await getRecentResultsWindow(config.espnPath,slate[0].kickoff,historyDays,config.espnGroup):[];
+    const history=totalsSlate.length?await getRecentResultsWindow(config.espnPath,totalsSlate[0].kickoff,historyDays,config.espnGroup):[];
     const mlbMap=id==="MLB"?await getMlbGameContext(slate):new Map();
     const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
 
@@ -100,7 +106,6 @@ export async function GET(req,{params}){
       .sort((a,b)=>(b.hotScore||0)-(a.hotScore||0)||Math.abs(b.edge||0)-Math.abs(a.edge||0))
       .map((g,i)=>({...g,rank:i+1}));
     const visibleGames=id==="NBA"?ranked:ranked.slice(0,womenCollege?5:3);
-    const winners=womenCollege?slate.map(consensusWinner).filter(Boolean).sort((a,b)=>b.winProbability-a.winProbability):null;
 
     return NextResponse.json({
       sport:id,
@@ -111,7 +116,7 @@ export async function GET(req,{params}){
       slateGames:slate.length,
       modelVersion:"smart-v2",
       games:visibleGames,
-      ...(womenCollege?{winners}:{})
+      ...(collegeBasketball?{winners}:{})
     });
   }catch(e){
     return NextResponse.json({error:e.message||"Unable to build sport board"},{status:500});
