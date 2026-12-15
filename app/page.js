@@ -29,8 +29,6 @@ const NFL_FILTERS=[
   ["OVER","Overs"],
   ["UNDER","Unders"],
   ["HOT","🔥 Hot Picks"],
-  ["SPREAD","🏈 Top 5 Spreads"],
-  ["WR","🎯 Top 5 WR"],
   ["TD","Touchdowns"],
   ["QB","QB Pass Yards"]
 ];
@@ -91,45 +89,6 @@ function NflCard({g}){
 
     <details className="why">
       <summary>Why this pick?</summary>
-      <div className="whyBody"><p className="modelReason">{g.modelNote}</p></div>
-    </details>
-  </article>
-}
-
-function signedLine(v){
-  if(!Number.isFinite(v))return"—";
-  return `${v>0?"+":""}${v.toFixed(1)}`;
-}
-
-function SpreadCard({g}){
-  return <article className="gameCard spreadCard isHot">
-    <div className="cardHead">
-      <div className="cardHeadMain">
-        <div className="kickoff">{fmt(g.kickoff)}</div>
-        <h3>{g.away} <span>@</span> {g.home}</h3>
-        <div className="cardBadges"><span className="pill emphasis">SPREAD #{g.rank}</span></div>
-      </div>
-      <div className="sideStamp spreadStamp">{g.side}</div>
-    </div>
-
-    <div className="pickHero">
-      <div>
-        <span className="pickEyebrow">ALT25 SPREAD</span>
-        <div className="mainPick spreadPick">{g.side} {signedLine(g.altLine)}</div>
-      </div>
-      <div className="confidenceBox"><span>Confidence</span><strong>{g.confidence}</strong></div>
-    </div>
-
-    <div className="numbersRow">
-      <div><span>Market</span><strong>{g.side} {signedLine(g.marketLine)}</strong></div>
-      <div><span>ALT25</span><strong>{signedLine(g.altLine)}</strong></div>
-      <div><span>Model edge</span><strong>{one(g.edge)}</strong></div>
-      <div><span>Books</span><strong>{g.booksCount??"—"}</strong></div>
-    </div>
-
-    <ScoreBar score={g.matchupScore}/>
-    <details className="why">
-      <summary>Why this spread?</summary>
       <div className="whyBody"><p className="modelReason">{g.modelNote}</p></div>
     </details>
   </article>
@@ -203,20 +162,12 @@ export default function Home(){
   const[womenTab,setWomenTab]=useState("TOTALS");
   const[sportBoards,setSportBoards]=useState({});
   const[loadingSport,setLoadingSport]=useState("");
-  const[wrBoard,setWrBoard]=useState(null);
-  const[wrError,setWrError]=useState("");
 
   useEffect(()=>{
     fetch("/api/board",{cache:"no-store"})
       .then(r=>{if(!r.ok)throw new Error("Could not load NFL board.");return r.json()})
       .then(setNfl)
       .catch(e=>setError(e.message));
-  },[]);
-
-  useEffect(()=>{
-    fetch("/api/nfl/wr-matchups",{cache:"no-store"})
-      .then(async r=>{const b=await r.json().catch(()=>({}));if(!r.ok)throw new Error(b?.error||"Could not load WR matchups.");return b})
-      .then(setWrBoard).catch(e=>setWrError(e.message));
   },[]);
 
   useEffect(()=>{
@@ -257,7 +208,7 @@ export default function Home(){
     const list=nfl?.games||[];
     if(nflFilter==="ALL")return list;
     if(nflFilter==="HOT")return list.filter(g=>g.isHot).sort((a,b)=>(a.hotRank||99)-(b.hotRank||99));
-    if(["SPREAD","WR","TD","QB","TEAM_TOTALS","TRAP"].includes(nflFilter))return [];
+    if(["TD","QB","TEAM_TOTALS","TRAP"].includes(nflFilter))return [];
     return list.filter(g=>g.side===nflFilter);
   },[nfl,nflFilter]);
 
@@ -393,49 +344,12 @@ export default function Home(){
 
       {["TD","QB"].includes(nflFilter)&&<NflPlayerResearch mode={nflFilter}/>}
 
-      {nfl&&nfl.boardMode!=="WAITING"&&nflFilter==="WR"&&<section className="wrSection">
-        <div className="sectionTitle">
-          <div>
-            <span className="sectionEyebrow">NFL RECEIVING MATCHUPS</span>
-            <h2>🎯 Top 5 WR ALT Matchups</h2>
-            <p className="wrIntro">Wide receivers facing a bottom-10 defense in opponent passing yards per completion. Ranked using matchup weakness plus the receiver's season production.</p>
-          </div>
-          {wrBoard&&<span className="wrWeek">Week {wrBoard.week}</span>}
-        </div>
-        {!wrBoard&&!wrError&&<div className="stateBox">Building WR matchup board…</div>}
-        {wrError&&<div className="stateBox errorBox">{wrError}</div>}
-        {wrBoard&&wrBoard.players?.length===0&&<div className="stateBox">
-          <strong>No WR cards loaded yet.</strong>
-          <div style={{marginTop:6}}>Week {wrBoard.week} data check: {wrBoard.diagnostics?.completedGamesFound??0} completed games • {wrBoard.diagnostics?.defensesMeasured??0} defenses measured • {wrBoard.diagnostics?.qualifyingOffenses??0} qualifying offenses • {wrBoard.diagnostics?.wrCandidates??0} WR candidates.</div>
-        </div>}
-        {wrBoard&&wrBoard.players?.length>0&&<>
-          <div className="wrGrid">{wrBoard.players.slice(0,5).map(w=><article className="wrCard" key={`${w.rank}-${w.athleteId}`}>
-            <div className="wrRank">#{w.rank}</div>
-            <div className="wrMain"><strong>{w.player}</strong><span>{w.team} vs {w.opponent}</span></div>
-            <div className="wrMetric"><span>DEF YDS/COMP</span><strong>{w.oppYardsPerCompletion}</strong><small>Defense rank #{w.defenseRank}</small></div>
-            <div className="wrMetric"><span>REC YDS/G</span><strong>{w.yardsPerGame??"—"}</strong><small>{w.yardsPerReception??"—"} YPR</small></div>
-            <div className="wrMetric score"><span>MATCHUP</span><strong>{w.matchupScore}</strong><small>ranking score</small></div>
-          </article>)}</div>
-          <div className="wrNote">Matchup Score is a ranking score, not a win probability. No player-prop Odds API market is used.</div>
-        </>}
-      </section>}
-
       {!trapView&&!teamTotalsView&&error&&<div className="stateBox errorBox">{error}</div>}
       {!trapView&&!teamTotalsView&&!nfl&&!error&&<div className="stateBox">Building the NFL board…</div>}
 
-      {nfl&&nfl.boardMode!=="WAITING"&&!["SPREAD","WR","TD","QB","TEAM_TOTALS","TRAP"].includes(nflFilter)&&<section className="boardSection">
+      {nfl&&nfl.boardMode!=="WAITING"&&!["TD","QB","TEAM_TOTALS","TRAP"].includes(nflFilter)&&<section className="boardSection">
         <div className="boardHeading"><div><span className="sectionEyebrow">NFL</span><h2>{nflFilter==="ALL"?"Full Board":nflFilter==="HOT"?"Top 5 Hot Picks":`${nflFilter} Picks`}</h2></div><span>{nflGames.length} games</span></div>
         <div className="gameGrid">{nflGames.map((g,i)=><NflCard g={g} key={`${g.away}-${g.home}-${i}`}/>)}</div>
-      </section>}
-
-      {nfl&&nfl.boardMode!=="WAITING"&&nflFilter==="SPREAD"&&<section className="boardSection">
-        <div className="boardHeading">
-          <div><span className="sectionEyebrow">NFL SPREADS</span><h2>🏈 Top 5 Best Spreads</h2><p className="wrIntro">Consensus spread market ranked with recent scoring margin, home/away context and injury pressure. ALT25 shifts the selected side 2.5 points in its favor.</p></div>
-          <span>{nfl.spreadPicks?.length||0} picks</span>
-        </div>
-        {(!nfl.spreadPicks||nfl.spreadPicks.length===0)&&<div className="stateBox">Spread lines are not available yet for this slate.</div>}
-        <div className="gameGrid">{(nfl.spreadPicks||[]).map((g,i)=><SpreadCard g={g} key={`${g.away}-${g.home}-${i}`}/>)}</div>
-        <div className="wrNote">Spread Matchup Score is a ranking score, not a win probability. Spread odds use a separate 12-hour cache to keep Odds API usage very low.</div>
       </section>}
     </>}
 
