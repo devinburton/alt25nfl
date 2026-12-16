@@ -210,6 +210,19 @@
       "settledAt": "2026-12-16T09:53:53.345Z"
     },
     {
+      "key": "NBA-2026-12-16",
+      "sport": "NBA",
+      "gameDay": "2026-12-16",
+      "away": "Golden State Warriors",
+      "home": "Indiana Pacers",
+      "kickoff": "2026-12-17T00:10:00Z",
+      "savedAt": "2026-12-16T19:58:04.747Z",
+      "espnId": null,
+      "side": "OVER",
+      "line": 227,
+      "result": "PENDING"
+    },
+    {
       "key": "NCAAB-2026-12-16",
       "sport": "NCAAB",
       "gameDay": "2026-12-16",
@@ -236,5 +249,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-16T09:53:53.487Z"
+  "updatedAt": "2026-12-16T19:58:07.122Z"
 }
