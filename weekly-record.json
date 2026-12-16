@@ -172,7 +172,10 @@
       "espnId": null,
       "side": "UNDER",
       "line": 173,
-      "result": "PENDING"
+      "result": "WIN",
+      "awayScore": 78,
+      "homeScore": 77,
+      "settledAt": "2026-12-16T09:53:53.345Z"
     },
     {
       "key": "WNCAAB-2026-12-15",
@@ -185,7 +188,10 @@
       "espnId": null,
       "side": "UNDER",
       "line": 135,
-      "result": "PENDING"
+      "result": "LOSS",
+      "awayScore": 62,
+      "homeScore": 92,
+      "settledAt": "2026-12-16T09:53:53.345Z"
     },
     {
       "key": "NBA-2026-12-15",
@@ -198,6 +204,22 @@
       "espnId": null,
       "side": "UNDER",
       "line": 226,
+      "result": "LOSS",
+      "awayScore": 117,
+      "homeScore": 113,
+      "settledAt": "2026-12-16T09:53:53.345Z"
+    },
+    {
+      "key": "NCAAB-2026-12-16",
+      "sport": "NCAAB",
+      "gameDay": "2026-12-16",
+      "away": "Louisiana Tech Bulldogs",
+      "home": "Troy Trojans",
+      "kickoff": "2026-12-17T01:30:00Z",
+      "savedAt": "2026-12-16T09:53:51.743Z",
+      "espnId": null,
+      "side": "OVER",
+      "line": 132,
       "result": "PENDING"
     },
     {
@@ -214,5 +236,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-15T21:52:53.919Z"
+  "updatedAt": "2026-12-16T09:53:53.487Z"
 }
