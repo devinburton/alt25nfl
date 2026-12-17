@@ -236,6 +236,19 @@
       "result": "PENDING"
     },
     {
+      "key": "WNCAAB-2026-12-16",
+      "sport": "WNCAAB",
+      "gameDay": "2026-12-16",
+      "away": "Miami Hurricanes",
+      "home": "USC Trojans",
+      "kickoff": "2026-12-17T02:30:00Z",
+      "savedAt": "2026-12-17T01:28:21.141Z",
+      "espnId": null,
+      "side": "OVER",
+      "line": 133,
+      "result": "PENDING"
+    },
+    {
       "key": "NFL-2026-2-15",
       "sport": "NFL",
       "gameDay": "2026-12-21",
@@ -249,5 +262,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-16T19:58:07.122Z"
+  "updatedAt": "2026-12-17T01:28:24.766Z"
 }
