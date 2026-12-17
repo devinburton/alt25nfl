@@ -220,7 +220,10 @@
       "espnId": null,
       "side": "OVER",
       "line": 227,
-      "result": "PENDING"
+      "result": "WIN",
+      "awayScore": 106,
+      "homeScore": 129,
+      "settledAt": "2026-12-17T08:37:31.431Z"
     },
     {
       "key": "NCAAB-2026-12-16",
@@ -233,7 +236,10 @@
       "espnId": null,
       "side": "OVER",
       "line": 132,
-      "result": "PENDING"
+      "result": "WIN",
+      "awayScore": 73,
+      "homeScore": 70,
+      "settledAt": "2026-12-17T08:37:31.431Z"
     },
     {
       "key": "WNCAAB-2026-12-16",
@@ -246,6 +252,22 @@
       "espnId": null,
       "side": "OVER",
       "line": 133,
+      "result": "LOSS",
+      "awayScore": 50,
+      "homeScore": 68,
+      "settledAt": "2026-12-17T08:37:31.431Z"
+    },
+    {
+      "key": "NCAAB-2026-12-17",
+      "sport": "NCAAB",
+      "gameDay": "2026-12-17",
+      "away": "North Carolina A&T Aggies",
+      "home": "Howard Bison",
+      "kickoff": "2026-12-18T01:00:00Z",
+      "savedAt": "2026-12-17T08:37:29.143Z",
+      "espnId": null,
+      "side": "UNDER",
+      "line": 148,
       "result": "PENDING"
     },
     {
@@ -262,5 +284,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-17T01:28:24.766Z"
+  "updatedAt": "2026-12-17T08:37:31.522Z"
 }
