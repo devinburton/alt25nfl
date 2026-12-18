@@ -306,6 +306,19 @@
       "settledAt": "2026-12-18T08:30:16.594Z"
     },
     {
+      "key": "NBA-2026-12-18",
+      "sport": "NBA",
+      "gameDay": "2026-12-18",
+      "away": "Orlando Magic",
+      "home": "Brooklyn Nets",
+      "kickoff": "2026-12-19T00:40:00Z",
+      "savedAt": "2026-12-18T16:23:20.195Z",
+      "espnId": null,
+      "side": "OVER",
+      "line": 213,
+      "result": "PENDING"
+    },
+    {
       "key": "NFL-2026-2-15",
       "sport": "NFL",
       "gameDay": "2026-12-21",
@@ -319,5 +332,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-18T08:30:16.825Z"
+  "updatedAt": "2026-12-18T16:23:23.946Z"
 }
