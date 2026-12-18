@@ -268,7 +268,10 @@
       "espnId": null,
       "side": "UNDER",
       "line": 148,
-      "result": "PENDING"
+      "result": "WIN",
+      "awayScore": 56,
+      "homeScore": 82,
+      "settledAt": "2026-12-18T08:30:16.594Z"
     },
     {
       "key": "NBA-2026-12-17",
@@ -281,7 +284,10 @@
       "espnId": null,
       "side": "UNDER",
       "line": 236,
-      "result": "PENDING"
+      "result": "LOSS",
+      "awayScore": 122,
+      "homeScore": 115,
+      "settledAt": "2026-12-18T08:30:16.594Z"
     },
     {
       "key": "WNCAAB-2026-12-17",
@@ -294,7 +300,10 @@
       "espnId": null,
       "side": "UNDER",
       "line": 148,
-      "result": "PENDING"
+      "result": "WIN",
+      "awayScore": 47,
+      "homeScore": 96,
+      "settledAt": "2026-12-18T08:30:16.594Z"
     },
     {
       "key": "NFL-2026-2-15",
@@ -310,5 +319,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-18T01:34:39.914Z"
+  "updatedAt": "2026-12-18T08:30:16.825Z"
 }
