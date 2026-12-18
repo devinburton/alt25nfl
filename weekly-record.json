@@ -306,6 +306,19 @@
       "settledAt": "2026-12-18T08:30:16.594Z"
     },
     {
+      "key": "NCAAB-2026-12-18",
+      "sport": "NCAAB",
+      "gameDay": "2026-12-18",
+      "away": "Drake Bulldogs",
+      "home": "Davidson Wildcats",
+      "kickoff": "2026-12-19T00:00:00Z",
+      "savedAt": "2026-12-18T22:12:59.673Z",
+      "espnId": null,
+      "side": "OVER",
+      "line": 135,
+      "result": "PENDING"
+    },
+    {
       "key": "NBA-2026-12-18",
       "sport": "NBA",
       "gameDay": "2026-12-18",
@@ -332,5 +345,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-18T16:23:23.946Z"
+  "updatedAt": "2026-12-18T22:13:01.436Z"
 }
