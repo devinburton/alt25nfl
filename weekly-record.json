@@ -316,7 +316,10 @@
       "espnId": null,
       "side": "OVER",
       "line": 135,
-      "result": "PENDING"
+      "result": "LOSS",
+      "awayScore": 45,
+      "homeScore": 56,
+      "settledAt": "2026-12-19T08:09:38.718Z"
     },
     {
       "key": "NBA-2026-12-18",
@@ -329,6 +332,22 @@
       "espnId": null,
       "side": "OVER",
       "line": 213,
+      "result": "LOSS",
+      "awayScore": 101,
+      "homeScore": 97,
+      "settledAt": "2026-12-19T08:09:38.718Z"
+    },
+    {
+      "key": "NCAAB-2026-12-19",
+      "sport": "NCAAB",
+      "gameDay": "2026-12-19",
+      "away": "West Virginia Mountaineers",
+      "home": "Wake Forest Demon Deacons",
+      "kickoff": "2026-12-19T20:45:00Z",
+      "savedAt": "2026-12-19T08:09:36.812Z",
+      "espnId": null,
+      "side": "OVER",
+      "line": 139.5,
       "result": "PENDING"
     },
     {
@@ -345,5 +364,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-18T22:13:01.436Z"
+  "updatedAt": "2026-12-19T08:09:39.011Z"
 }
