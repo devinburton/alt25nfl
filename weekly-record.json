@@ -370,6 +370,19 @@
       "settledAt": "2026-12-20T05:21:53.353Z"
     },
     {
+      "key": "NBA-2026-12-20",
+      "sport": "NBA",
+      "gameDay": "2026-12-20",
+      "away": "Sacramento Kings",
+      "home": "Miami Heat",
+      "kickoff": "2026-12-20T23:10:00Z",
+      "savedAt": "2026-12-20T12:40:22.939Z",
+      "espnId": null,
+      "side": "UNDER",
+      "line": 236,
+      "result": "PENDING"
+    },
+    {
       "key": "NFL-2026-2-15",
       "sport": "NFL",
       "gameDay": "2026-12-21",
@@ -383,5 +396,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-20T05:21:53.422Z"
+  "updatedAt": "2026-12-20T12:40:26.337Z"
 }
