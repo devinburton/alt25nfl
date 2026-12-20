@@ -383,6 +383,19 @@
       "result": "PENDING"
     },
     {
+      "key": "NCAAB-2026-12-20",
+      "sport": "NCAAB",
+      "gameDay": "2026-12-20",
+      "away": "UC Irvine Anteaters",
+      "home": "Hawai'i Rainbow Warriors",
+      "kickoff": "2026-12-21T03:00:00Z",
+      "savedAt": "2026-12-20T18:38:27.715Z",
+      "espnId": null,
+      "side": "OVER",
+      "line": 139.5,
+      "result": "PENDING"
+    },
+    {
       "key": "NFL-2026-2-15",
       "sport": "NFL",
       "gameDay": "2026-12-21",
@@ -396,5 +409,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-20T12:40:26.337Z"
+  "updatedAt": "2026-12-20T18:38:29.367Z"
 }
