@@ -380,7 +380,10 @@
       "espnId": null,
       "side": "UNDER",
       "line": 236,
-      "result": "PENDING"
+      "result": "WIN",
+      "awayScore": 107,
+      "homeScore": 119,
+      "settledAt": "2026-12-21T05:56:13.602Z"
     },
     {
       "key": "NCAAB-2026-12-20",
@@ -393,6 +396,22 @@
       "espnId": null,
       "side": "OVER",
       "line": 139.5,
+      "result": "WIN",
+      "awayScore": 72,
+      "homeScore": 70,
+      "settledAt": "2026-12-21T05:56:13.602Z"
+    },
+    {
+      "key": "NCAAB-2026-12-21",
+      "sport": "NCAAB",
+      "gameDay": "2026-12-21",
+      "away": "Santa Clara Broncos",
+      "home": "Boise State Broncos",
+      "kickoff": "2026-12-21T22:30:00Z",
+      "savedAt": "2026-12-21T05:56:11.749Z",
+      "espnId": null,
+      "side": "UNDER",
+      "line": 170.5,
       "result": "PENDING"
     },
     {
@@ -407,7 +426,20 @@
       "side": "UNDER",
       "line": 44,
       "result": "PENDING"
+    },
+    {
+      "key": "NFL-2026-2-16",
+      "sport": "NFL",
+      "gameDay": "2026-12-26",
+      "away": "Cincinnati Bengals",
+      "home": "Indianapolis Colts",
+      "kickoff": "2026-12-26T21:30:00Z",
+      "savedAt": "2026-12-21T05:56:13.602Z",
+      "espnId": "401873145",
+      "side": "UNDER",
+      "line": 54.3,
+      "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-20T18:38:29.367Z"
+  "updatedAt": "2026-12-21T05:56:13.781Z"
 }
