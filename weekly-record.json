@@ -425,7 +425,10 @@
       "espnId": null,
       "side": "UNDER",
       "line": 237,
-      "result": "PENDING"
+      "result": "LOSS",
+      "awayScore": 122,
+      "homeScore": 128,
+      "settledAt": "2026-12-22T06:52:48.798Z"
     },
     {
       "key": "NFL-2026-2-15",
@@ -438,6 +441,22 @@
       "espnId": "401873139",
       "side": "UNDER",
       "line": 44,
+      "result": "WIN",
+      "awayScore": 23,
+      "homeScore": 20,
+      "settledAt": "2026-12-22T06:52:48.798Z"
+    },
+    {
+      "key": "NCAAB-2026-12-22",
+      "sport": "NCAAB",
+      "gameDay": "2026-12-22",
+      "away": "Temple Owls",
+      "home": "Princeton Tigers",
+      "kickoff": "2026-12-23T00:00:00Z",
+      "savedAt": "2026-12-22T06:52:47.260Z",
+      "espnId": null,
+      "side": "OVER",
+      "line": 143,
       "result": "PENDING"
     },
     {
@@ -454,5 +473,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-21T15:50:36.334Z"
+  "updatedAt": "2026-12-22T06:52:49.026Z"
 }
