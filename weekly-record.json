@@ -460,6 +460,19 @@
       "result": "PENDING"
     },
     {
+      "key": "NBA-2026-12-22",
+      "sport": "NBA",
+      "gameDay": "2026-12-22",
+      "away": "Detroit Pistons",
+      "home": "Oklahoma City Thunder",
+      "kickoff": "2026-12-23T01:10:00Z",
+      "savedAt": "2026-12-22T15:58:31.594Z",
+      "espnId": null,
+      "side": "OVER",
+      "line": 216,
+      "result": "PENDING"
+    },
+    {
       "key": "NFL-2026-2-16",
       "sport": "NFL",
       "gameDay": "2026-12-26",
@@ -473,5 +486,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-22T06:52:49.026Z"
+  "updatedAt": "2026-12-22T15:58:35.553Z"
 }
