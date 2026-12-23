@@ -479,6 +479,32 @@
       "settledAt": "2026-12-23T11:40:07.702Z"
     },
     {
+      "key": "NCAAB-2026-12-23",
+      "sport": "NCAAB",
+      "gameDay": "2026-12-23",
+      "away": "Georgetown Hoyas",
+      "home": "UConn Huskies",
+      "kickoff": "2026-12-23T20:00:00Z",
+      "savedAt": "2026-12-23T19:10:24.130Z",
+      "espnId": null,
+      "side": "OVER",
+      "line": 146,
+      "result": "PENDING"
+    },
+    {
+      "key": "NBA-2026-12-23",
+      "sport": "NBA",
+      "gameDay": "2026-12-23",
+      "away": "Portland Trail Blazers",
+      "home": "Boston Celtics",
+      "kickoff": "2026-12-24T00:40:00Z",
+      "savedAt": "2026-12-23T19:10:23.719Z",
+      "espnId": null,
+      "side": "OVER",
+      "line": 214,
+      "result": "PENDING"
+    },
+    {
       "key": "NFL-2026-2-16",
       "sport": "NFL",
       "gameDay": "2026-12-26",
@@ -492,5 +518,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-23T11:40:07.844Z"
+  "updatedAt": "2026-12-23T19:10:26.442Z"
 }
