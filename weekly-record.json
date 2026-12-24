@@ -505,7 +505,10 @@
       "espnId": null,
       "side": "OVER",
       "line": 214,
-      "result": "PENDING"
+      "result": "LOSS",
+      "awayScore": 104,
+      "homeScore": 107,
+      "settledAt": "2026-12-24T09:00:47.975Z"
     },
     {
       "key": "NFL-2026-2-16",
@@ -521,5 +524,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-24T00:32:02.924Z"
+  "updatedAt": "2026-12-24T09:00:48.078Z"
 }
