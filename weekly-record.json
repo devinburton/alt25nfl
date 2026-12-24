@@ -489,7 +489,10 @@
       "espnId": null,
       "side": "OVER",
       "line": 146,
-      "result": "PENDING"
+      "result": "WIN",
+      "awayScore": 63,
+      "homeScore": 87,
+      "settledAt": "2026-12-24T00:32:02.540Z"
     },
     {
       "key": "NBA-2026-12-23",
@@ -518,5 +521,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-23T19:10:26.442Z"
+  "updatedAt": "2026-12-24T00:32:02.924Z"
 }
