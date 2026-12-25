@@ -511,6 +511,19 @@
       "settledAt": "2026-12-24T09:00:47.975Z"
     },
     {
+      "key": "NBA-2026-12-25",
+      "sport": "NBA",
+      "gameDay": "2026-12-25",
+      "away": "Miami Heat",
+      "home": "Boston Celtics",
+      "kickoff": "2026-12-25T19:30:00Z",
+      "savedAt": "2026-12-25T06:32:39.681Z",
+      "espnId": null,
+      "side": "OVER",
+      "line": 224.5,
+      "result": "PENDING"
+    },
+    {
       "key": "NFL-2026-2-16",
       "sport": "NFL",
       "gameDay": "2026-12-26",
@@ -524,5 +537,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-24T09:00:48.078Z"
+  "updatedAt": "2026-12-25T06:32:44.269Z"
 }
