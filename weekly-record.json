@@ -538,7 +538,20 @@
       "side": "UNDER",
       "line": 54.3,
       "result": "PENDING"
+    },
+    {
+      "key": "NBA-2026-12-26",
+      "sport": "NBA",
+      "gameDay": "2026-12-26",
+      "away": "New Orleans Pelicans",
+      "home": "Brooklyn Nets",
+      "kickoff": "2026-12-26T23:10:00Z",
+      "savedAt": "2026-12-26T17:45:42.932Z",
+      "espnId": null,
+      "side": "UNDER",
+      "line": 228,
+      "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-26T02:27:04.331Z"
+  "updatedAt": "2026-12-26T17:45:46.826Z"
 }
