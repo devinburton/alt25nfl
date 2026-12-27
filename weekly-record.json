@@ -557,7 +557,20 @@
       "awayScore": 110,
       "homeScore": 113,
       "settledAt": "2026-12-27T01:43:04.892Z"
+    },
+    {
+      "key": "NBA-2026-12-27",
+      "sport": "NBA",
+      "gameDay": "2026-12-27",
+      "away": "Charlotte Hornets",
+      "home": "Miami Heat",
+      "kickoff": "2026-12-27T23:10:00Z",
+      "savedAt": "2026-12-27T17:00:52.413Z",
+      "espnId": null,
+      "side": "OVER",
+      "line": 216.5,
+      "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-27T01:43:05.679Z"
+  "updatedAt": "2026-12-27T17:00:54.720Z"
 }
