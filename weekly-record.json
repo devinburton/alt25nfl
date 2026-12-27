@@ -537,7 +537,10 @@
       "espnId": "401873145",
       "side": "UNDER",
       "line": 54.3,
-      "result": "PENDING"
+      "result": "LOSS",
+      "awayScore": 41,
+      "homeScore": 23,
+      "settledAt": "2026-12-27T01:43:04.892Z"
     },
     {
       "key": "NBA-2026-12-26",
@@ -550,8 +553,11 @@
       "espnId": null,
       "side": "UNDER",
       "line": 228,
-      "result": "PENDING"
+      "result": "WIN",
+      "awayScore": 110,
+      "homeScore": 113,
+      "settledAt": "2026-12-27T01:43:04.892Z"
     }
   ],
-  "updatedAt": "2026-12-26T17:45:46.826Z"
+  "updatedAt": "2026-12-27T01:43:05.679Z"
 }
