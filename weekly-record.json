@@ -569,8 +569,37 @@
       "espnId": null,
       "side": "OVER",
       "line": 216.5,
+      "result": "WIN",
+      "awayScore": 129,
+      "homeScore": 123,
+      "settledAt": "2026-12-28T07:00:48.855Z"
+    },
+    {
+      "key": "NCAAB-2026-12-28",
+      "sport": "NCAAB",
+      "gameDay": "2026-12-28",
+      "away": "Stetson Hatters",
+      "home": "Central Arkansas Bears",
+      "kickoff": "2026-12-29T00:30:00Z",
+      "savedAt": "2026-12-28T07:00:46.124Z",
+      "espnId": null,
+      "side": "OVER",
+      "line": 154,
+      "result": "PENDING"
+    },
+    {
+      "key": "NFL-2026-2-17",
+      "sport": "NFL",
+      "gameDay": "2027-01-03",
+      "away": "Pittsburgh Steelers",
+      "home": "Tennessee Titans",
+      "kickoff": "2027-01-03T18:00:00Z",
+      "savedAt": "2026-12-28T07:00:48.855Z",
+      "espnId": "401873166",
+      "side": "UNDER",
+      "line": 44,
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-27T17:00:54.720Z"
+  "updatedAt": "2026-12-28T07:00:49.082Z"
 }
