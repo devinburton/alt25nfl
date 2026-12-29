@@ -617,6 +617,22 @@
       "espnId": null,
       "side": "UNDER",
       "line": 142,
+      "result": "WIN",
+      "awayScore": 74,
+      "homeScore": 65,
+      "settledAt": "2026-12-29T21:23:05.964Z"
+    },
+    {
+      "key": "NBA-2026-12-29",
+      "sport": "NBA",
+      "gameDay": "2026-12-29",
+      "away": "Orlando Magic",
+      "home": "Charlotte Hornets",
+      "kickoff": "2026-12-30T00:10:00Z",
+      "savedAt": "2026-12-29T21:23:02.583Z",
+      "espnId": null,
+      "side": "OVER",
+      "line": 202,
       "result": "PENDING"
     },
     {
@@ -633,5 +649,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-29T12:50:50.169Z"
+  "updatedAt": "2026-12-29T21:23:06.233Z"
 }
