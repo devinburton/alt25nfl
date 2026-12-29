@@ -601,6 +601,22 @@
       "espnId": null,
       "side": "UNDER",
       "line": 232.5,
+      "result": "WIN",
+      "awayScore": 113,
+      "homeScore": 101,
+      "settledAt": "2026-12-29T12:50:50.059Z"
+    },
+    {
+      "key": "NCAAB-2026-12-29",
+      "sport": "NCAAB",
+      "gameDay": "2026-12-29",
+      "away": "Virginia Cavaliers",
+      "home": "Clemson Tigers",
+      "kickoff": "2026-12-29T17:00:00Z",
+      "savedAt": "2026-12-29T12:50:46.296Z",
+      "espnId": null,
+      "side": "UNDER",
+      "line": 142,
       "result": "PENDING"
     },
     {
@@ -617,5 +633,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-29T03:04:03.889Z"
+  "updatedAt": "2026-12-29T12:50:50.169Z"
 }
