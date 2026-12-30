@@ -639,6 +639,32 @@
       "settledAt": "2026-12-30T02:50:02.512Z"
     },
     {
+      "key": "WNCAAB-2026-12-30",
+      "sport": "WNCAAB",
+      "gameDay": "2026-12-30",
+      "away": "TCU Horned Frogs",
+      "home": "Iowa State Cyclones",
+      "kickoff": "2026-12-31T00:30:00Z",
+      "savedAt": "2026-12-30T23:38:28.653Z",
+      "espnId": null,
+      "side": "UNDER",
+      "line": 135,
+      "result": "PENDING"
+    },
+    {
+      "key": "NBA-2026-12-30",
+      "sport": "NBA",
+      "gameDay": "2026-12-30",
+      "away": "Boston Celtics",
+      "home": "Chicago Bulls",
+      "kickoff": "2026-12-31T01:10:00Z",
+      "savedAt": "2026-12-30T23:38:28.238Z",
+      "espnId": null,
+      "side": "OVER",
+      "line": 223,
+      "result": "PENDING"
+    },
+    {
       "key": "NFL-2026-2-17",
       "sport": "NFL",
       "gameDay": "2027-01-03",
@@ -652,5 +678,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-30T02:50:02.782Z"
+  "updatedAt": "2026-12-30T23:38:32.281Z"
 }
