@@ -665,6 +665,19 @@
       "result": "PENDING"
     },
     {
+      "key": "NCAAB-2026-12-30",
+      "sport": "NCAAB",
+      "gameDay": "2026-12-30",
+      "away": "Lindenwood Lions",
+      "home": "SIU-Edwardsville Cougars",
+      "kickoff": "2026-12-31T02:00:00Z",
+      "savedAt": "2026-12-31T01:09:23.654Z",
+      "espnId": null,
+      "side": "OVER",
+      "line": 136,
+      "result": "PENDING"
+    },
+    {
       "key": "NFL-2026-2-17",
       "sport": "NFL",
       "gameDay": "2027-01-03",
@@ -678,5 +691,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-30T23:38:32.281Z"
+  "updatedAt": "2026-12-31T01:09:26.664Z"
 }
