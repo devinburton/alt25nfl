@@ -687,6 +687,19 @@
       "settledAt": "2026-12-31T09:37:29.831Z"
     },
     {
+      "key": "NBA-2026-12-31",
+      "sport": "NBA",
+      "gameDay": "2026-12-31",
+      "away": "Denver Nuggets",
+      "home": "Minnesota Timberwolves",
+      "kickoff": "2026-12-31T21:10:00Z",
+      "savedAt": "2026-12-31T17:58:28.163Z",
+      "espnId": null,
+      "side": "UNDER",
+      "line": 233.5,
+      "result": "PENDING"
+    },
+    {
       "key": "NCAAB-2026-12-31",
       "sport": "NCAAB",
       "gameDay": "2026-12-31",
@@ -713,5 +726,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-31T09:37:30.205Z"
+  "updatedAt": "2026-12-31T17:58:32.084Z"
 }
