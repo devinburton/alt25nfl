@@ -697,7 +697,10 @@
       "espnId": null,
       "side": "UNDER",
       "line": 233.5,
-      "result": "PENDING"
+      "result": "LOSS",
+      "awayScore": 123,
+      "homeScore": 114,
+      "settledAt": "2026-12-31T23:45:16.948Z"
     },
     {
       "key": "NCAAB-2026-12-31",
@@ -726,5 +729,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-31T17:58:32.084Z"
+  "updatedAt": "2026-12-31T23:45:17.343Z"
 }
