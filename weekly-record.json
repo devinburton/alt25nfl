@@ -649,7 +649,10 @@
       "espnId": null,
       "side": "UNDER",
       "line": 135,
-      "result": "PENDING"
+      "result": "LOSS",
+      "awayScore": 75,
+      "homeScore": 84,
+      "settledAt": "2026-12-31T09:37:29.831Z"
     },
     {
       "key": "NBA-2026-12-30",
@@ -662,7 +665,10 @@
       "espnId": null,
       "side": "OVER",
       "line": 223,
-      "result": "PENDING"
+      "result": "LOSS",
+      "awayScore": 115,
+      "homeScore": 100,
+      "settledAt": "2026-12-31T09:37:29.831Z"
     },
     {
       "key": "NCAAB-2026-12-30",
@@ -675,6 +681,22 @@
       "espnId": null,
       "side": "OVER",
       "line": 136,
+      "result": "PUSH",
+      "awayScore": 62,
+      "homeScore": 74,
+      "settledAt": "2026-12-31T09:37:29.831Z"
+    },
+    {
+      "key": "NCAAB-2026-12-31",
+      "sport": "NCAAB",
+      "gameDay": "2026-12-31",
+      "away": "Cornell Big Red",
+      "home": "Gonzaga Bulldogs",
+      "kickoff": "2027-01-01T01:00:00Z",
+      "savedAt": "2026-12-31T09:37:28.435Z",
+      "espnId": null,
+      "side": "UNDER",
+      "line": 170,
       "result": "PENDING"
     },
     {
@@ -691,5 +713,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2026-12-31T01:09:26.664Z"
+  "updatedAt": "2026-12-31T09:37:30.205Z"
 }
