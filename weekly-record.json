@@ -729,7 +729,10 @@
       "espnId": null,
       "side": "OVER",
       "line": 128,
-      "result": "PENDING"
+      "result": "LOSS",
+      "awayScore": 60,
+      "homeScore": 61,
+      "settledAt": "2027-01-01T23:53:08.523Z"
     },
     {
       "key": "NBA-2027-01-01",
@@ -758,5 +761,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2027-01-01T16:49:46.233Z"
+  "updatedAt": "2027-01-01T23:53:08.635Z"
 }
