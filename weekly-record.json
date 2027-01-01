@@ -719,6 +719,32 @@
       "settledAt": "2027-01-01T07:18:47.080Z"
     },
     {
+      "key": "NCAAB-2027-01-01",
+      "sport": "NCAAB",
+      "gameDay": "2027-01-01",
+      "away": "Saint Peter's Peacocks",
+      "home": "Quinnipiac Bobcats",
+      "kickoff": "2027-01-01T19:00:00Z",
+      "savedAt": "2027-01-01T16:49:43.302Z",
+      "espnId": null,
+      "side": "OVER",
+      "line": 128,
+      "result": "PENDING"
+    },
+    {
+      "key": "NBA-2027-01-01",
+      "sport": "NBA",
+      "gameDay": "2027-01-01",
+      "away": "Los Angeles Clippers",
+      "home": "Toronto Raptors",
+      "kickoff": "2027-01-02T00:40:00Z",
+      "savedAt": "2027-01-01T16:49:41.857Z",
+      "espnId": null,
+      "side": "OVER",
+      "line": 215,
+      "result": "PENDING"
+    },
+    {
       "key": "NFL-2026-2-17",
       "sport": "NFL",
       "gameDay": "2027-01-03",
@@ -732,5 +758,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2027-01-01T07:18:47.247Z"
+  "updatedAt": "2027-01-01T16:49:46.233Z"
 }
