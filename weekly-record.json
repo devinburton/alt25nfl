@@ -751,6 +751,19 @@
       "settledAt": "2027-01-02T06:50:04.369Z"
     },
     {
+      "key": "NBA-2027-01-02",
+      "sport": "NBA",
+      "gameDay": "2027-01-02",
+      "away": "Cleveland Cavaliers",
+      "home": "Charlotte Hornets",
+      "kickoff": "2027-01-02T18:10:00Z",
+      "savedAt": "2027-01-02T15:32:47.197Z",
+      "espnId": null,
+      "side": "OVER",
+      "line": 215,
+      "result": "PENDING"
+    },
+    {
       "key": "NFL-2026-2-17",
       "sport": "NFL",
       "gameDay": "2027-01-03",
@@ -764,5 +777,5 @@
       "result": "PENDING"
     }
   ],
-  "updatedAt": "2027-01-02T06:50:04.691Z"
+  "updatedAt": "2027-01-02T15:32:50.898Z"
 }
